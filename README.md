@@ -8,7 +8,8 @@
 
 工具解決的是同一件事的兩端：先用提示詞產生器把想要的圖示描述成可直接餵給生圖模型的文字，再把模型吐出的拼圖切開、去背、統一墨色，輸出成合規的多解析度 ICO 或 PNG。
 
-![IconForge 介面預覽](app_preview.png)
+![提示詞產生器介面](screenshot_01.jpg)
+![圖示產生器介面](screenshot_02.jpg)
 
 ### 功能總覽
 
@@ -266,8 +267,12 @@ build.bat          本機打包腳本
 diagnose.bat       環境自我診斷
 pack_source.bat    打包原始碼壓縮檔
 app.ico            應用程式圖示
-app_preview.png    介面預覽圖
+screenshot_01.jpg  介面截圖（提示詞產生器）
+screenshot_02.jpg  介面截圖（圖示產生器）
+README.md          說明文件（繁中／English）
 LICENSE            授權條款
+.gitignore         Git 忽略規則
+
 ```
 
 ### 授權
@@ -280,7 +285,8 @@ A monochrome minimalist icon builder. Two tabs: a prompt builder and an icon bui
 
 The tool covers both ends of the same job: the prompt builder turns a description into text you can feed straight to an image generation model, and the icon builder takes the resulting sprite sheet, slices it, keys out the background, unifies the ink colour, and exports a compliant multi-resolution ICO or PNG.
 
-![IconForge UI Preview](app_preview.png)
+![Prompt Builder](screenshot_01.jpg)
+![Icon Builder](screenshot_02.jpg)
 
 ### What it covers
 
@@ -529,7 +535,7 @@ Send the whole output back and the problem can be located quickly.
 ### Project layout
 
 ```
-main.py            Interface: windows, two tabs, custom widgets, prompt assembly
+main.py            Interface: window, two tabs, custom widgets, prompt assembly
 core.py            Image processing core (pure Pillow, no UI dependency)
 requirements.txt   Dependencies
 run.bat            Launch from source (creates .venv on first run)
@@ -538,8 +544,12 @@ build.bat          Local build script
 diagnose.bat       Environment self-check
 pack_source.bat    Pack the source archive
 app.ico            Application icon
-app_preview.png    UI preview screenshot
+screenshot_01.jpg  UI screenshot (Prompt Builder)
+screenshot_02.jpg  UI screenshot (Icon Builder)
+README.md          Documentation (Traditional Chinese / English)
 LICENSE            License text
+.gitignore         Git ignore rules
+
 ```
 
 ### License
