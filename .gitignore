@@ -1,0 +1,13 @@
+.venv/
+.venv_build/
+.venv_py312_lts/
+build/
+dist/
+__pycache__/
+*.spec
+*.7z
+*.log
+build_log.txt
+IconForge.ini
+pushGitHub.bat
+rth_fix_pyside6.py
