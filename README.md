@@ -8,6 +8,8 @@
 
 工具解決的是同一件事的兩端：先用提示詞產生器把想要的圖示描述成可直接餵給生圖模型的文字，再把模型吐出的拼圖切開、去背、統一墨色，輸出成合規的多解析度 ICO 或 PNG。
 
+![IconForge 介面預覽](app_preview.png)
+
 ### 功能總覽
 
 | 模組 | 負責的事 |
@@ -61,9 +63,9 @@
 
 #### 描述與組裝
 
-- 每格填一個簡短物件名稱（例如「搜尋」「設定」），留空的格會被略過，不會產生多餘提示詞
-- 批次貼上會讀取剪貼簿，一行一個描述，依序填入各格
-- 組裝方式可選合併成單一提示詞，或每格獨立成條
+* 每格填一個簡短物件名稱（例如「搜尋」「設定」），留空的格會被略過，不會產生多餘提示詞
+* 批次貼上會讀取剪貼簿，一行一個描述，依序填入各格
+* 組裝方式可選合併成單一提示詞，或每格獨立成條
 
 輸出區分成左右兩個窗格，左為 English、右為當前語言，兩份同時產出，方便分別投餵不同模型。共用片段結尾會自動附上負面約束（避免漸層、投影、照片質感、文字、浮水印、斜角、雜訊），減少模型加上不必要的裝飾。
 
@@ -89,17 +91,17 @@
 
 輸入素材的建議寫在面板上，因為後續處理是建立在「單色圖形＋純色底」的前提上：
 
-- 首選透明背景 PNG，或純黑／純白底色的單色圖形
-- AI 出圖建議純黑背景配純白圖形，不要漸層、不要陰影
-- 多色照片類圖片會被壓成單一墨色的剪影，細節會消失
+* 首選透明背景 PNG，或純黑／純白底色的單色圖形
+* AI 出圖建議純黑背景配純白圖形，不要漸層、不要陰影
+* 多色照片類圖片會被壓成單一墨色的剪影，細節會消失
 
 #### 網格切分
 
 兩種切法可搭配使用：
 
-- 快捷格數 1×1、2×2、3×3、4×4、5×5，或手動指定列數與欄數（各 1～24）
-- 自動偵測網格：以底色差異產生遮罩，再做行、列投影找出圖形的真實包圍帶，據此決定分格邊界。非等分的拼圖（例如 3×3 但每格間距不一致）也能正確切開；偵測失敗時自動回退為等分切分，並在日誌說明
-- 內縮：每格四周向內裁掉的像素，範圍 0～300，用來去除格間殘留的留白或描邊
+* 快捷格數 1×1、2×2、3×3、4×4、5×5，或手動指定列數與欄數（各 1～24）
+* 自動偵測網格：以底色差異產生遮罩，再做行、列投影找出圖形的真實包圍帶，據此決定分格邊界。非等分的拼圖（例如 3×3 但每格間距不一致）也能正確切開；偵測失敗時自動回退為等分切分，並在日誌說明
+* 內縮：每格四周向內裁掉的像素，範圍 0～300，用來去除格間殘留的留白或描邊
 
 面板會即時顯示目前將產生幾個圖示，方便確認格數是否合理。
 
@@ -127,8 +129,8 @@
 
 #### 輸出格式與尺寸
 
-- ICO 多解析度：單一檔案內嵌多個尺寸幀，可勾選 256、128、96、64、48、40、32、24、20、16，預設勾選 256、128、64、48、32、24、16
-- PNG 單張：輸出所勾選尺寸中最大的一個
+* ICO 多解析度：單一檔案內嵌多個尺寸幀，可勾選 256、128、96、64、48、40、32、24、20、16，預設勾選 256、128、64、48、32、24、16
+* PNG 單張：輸出所勾選尺寸中最大的一個
 
 寫檔策略上，256 幀採用 PNG 壓縮，其餘尺寸採 32bpp BMP 幀，兼顧檔案大小與 Windows 各版本的相容性。
 
@@ -163,42 +165,42 @@
 
 產生鈕的行為隨狀態變化：
 
-- 沒有來源圖，或參數與上次產生完全相同時反灰不可按，避免重複寫出同一批檔案
-- 產生期間底部會隨進度填充並顯示百分比
-- 按鈕文字顏色依當下底色亮度自動在深淺之間切換，反灰或跑進度時仍然清楚可讀
+* 沒有來源圖，或參數與上次產生完全相同時反灰不可按，避免重複寫出同一批檔案
+* 產生期間底部會隨進度填充並顯示百分比
+* 按鈕文字顏色依當下底色亮度自動在深淺之間切換，反灰或跑進度時仍然清楚可讀
 
 完成後可按「開啟資料夾」直接在檔案總管中定位輸出目錄。
 
 ### 介面與偏好
 
-- 標題列為自繪，包含語言切換（繁體中文／English）、明暗主題切換、最小化、最大化／還原、關閉
-- 所有下拉、滑桿、勾選框、按鈕、色板、提示框皆為自繪，外觀一致，不依賴作業系統原生控件
-- 視窗會記住上次的位置與尺寸，下次啟動自動還原；若該座標已不在任何螢幕範圍內（例如拔掉外接螢幕），會忽略並回到預設位置
-- 預設視窗尺寸 1180×840，最小可縮至 1040×660
-- 滑桿與格數、起始值等數值框不會被滾輪誤改，需先聚焦才回應滾輪
+* 標題列為自繪，包含語言切換（繁體中文／English）、明暗主題切換、最小化、最大化／還原、關閉
+* 所有下拉、滑桿、勾選框、按鈕、色板、提示框皆為自繪，外觀一致，不依賴作業系統原生控件
+* 視窗會記住上次的位置與尺寸，下次啟動自動還原；若該座標已不在任何螢幕範圍內（例如拔掉外接螢幕），會忽略並回到預設位置
+* 預設視窗尺寸 1180×840，最小可縮至 1040×660
+* 滑桿與格數、起始值等數值框不會被滾輪誤改，需先聚焦才回應滾輪
 
 ### 影像處理說明
 
 以下幾點決定了小尺寸圖示的乾淨程度，屬於內部實作，供排查問題時參考。
 
-- 超取樣構圖：切出的每一格先去背、改色，再等比放到 1024×1024 的透明母版上居中構圖，之後所有尺寸都由這個母版降下來
-- 階梯降採樣：由 1024 往目標尺寸縮放時逐級折半，每一步都只做小比例縮放，避免一次性大比例縮小造成的鋸齒與振鈴
-- 邊緣柔化：只在最後一級對透明通道做亞像素級的極輕模糊（大尺寸約 0.4px、小尺寸約 0.25px），僅用於削平硬跳變，不會讓圖形發虛
-- 底色估算：從四邊等距取樣、以 8 為單位量化後取眾數，因此底色略有不均勻或有細微雜訊時仍能穩定判斷
+* 超取樣構圖：切出的每一格先去背、改色，再等比放到 1024×1024 的透明母版上居中構圖，之後所有尺寸都由這個母版降下來
+* 階梯降採樣：由 1024 往目標尺寸縮放時逐級折半，每一步都只做小比例縮放，避免一次性大比例縮小造成的鋸齒與振鈴
+* 邊緣柔化：只在最後一級對透明通道做亞像素級的極輕模糊（大尺寸約 0.4px、小尺寸約 0.25px），僅用於削平硬跳變，不會讓圖形發虛
+* 底色估算：從四邊等距取樣、以 8 為單位量化後取眾數，因此底色略有不均勻或有細微雜訊時仍能穩定判斷
 
 ### 系統需求
 
-- Windows 10／11（macOS、Linux 亦可執行，需自行安裝對應的 Python 與 Qt 相依套件）
-- Python 3.9 以上
-- 相依套件：PySide6 6.5 以上、Pillow 10.0 以上
+* Windows 10／11（macOS、Linux 亦可執行，需自行安裝對應的 Python 與 Qt 相依套件）
+* Python 3.9 以上
+* 相依套件：PySide6 6.5 以上、Pillow 10.0 以上
 
 ### 安裝與執行
 
 本程式不綁定安裝位置，解壓到任何資料夾都能執行，例如桌面、D 槽或隨身碟。
 
-#### 方式一：使用打包好的 exe
+#### 方式一：使用打包好的 exe（Release）
 
-1. 解壓縮整包到任意資料夾。
+1. 前往 GitHub Releases 下載對應版本的 `IconForge.exe`（目前以原始碼發布為主，單檔 exe 相容性仍在測試中）。
 2. 直接雙擊 `IconForge.exe`。
 3. 不需安裝 Python，不需系統管理員權限。
 
@@ -222,8 +224,8 @@ python main.py
 
 設定不會寫在程式資料夾，而是存放在使用者設定目錄：
 
-- Windows：`%APPDATA%\IconForge\IconForge.ini`
-- macOS／Linux：`~/.config/IconForge/IconForge.ini`
+* Windows：`%APPDATA%\IconForge\IconForge.ini`
+* macOS／Linux：`~/.config/IconForge/IconForge.ini`
 
 首次啟動不會產生任何檔案，只有當你實際調整過參數或語言、程式關閉時才會寫入。會保存的項目包括語言、主題、輸出資料夾、容差、圖形佔比、去背開關、圖示顏色、邊緣柔化、內縮值、檔名各部件與前綴、流水號起始值，以及視窗位置與尺寸。
 
@@ -235,17 +237,9 @@ python main.py
 
 ### 打包 exe
 
-確定要發布時，雙擊 `build_exe.bat`，會自動完成以下流程：
+目前倉庫提供 `build.bat` 供本機驗證打包流程（單檔 `IconForge.exe` 與部分新版 Qt 元件的相容性仍在排除中，穩定執行檔將於後續 Release 補上）。
 
-1. 檢查 Python 環境，找不到時提示安裝方式
-2. 建立或沿用 `.venv`
-3. 安裝相依套件與 PyInstaller
-4. 清理舊的 `build`、`dist` 與 spec 檔
-5. 打包成單檔 `dist\IconForge.exe`，並把 `app.ico` 一併帶入作為視窗圖示
-
-打包完成後，`dist` 資料夾即為可發布內容。若套件安裝階段因網路中斷失敗，腳本會提示改用鏡像的完整指令，複製貼上即可重試。
-
-`build.bat` 是同流程的精簡版，用於只在本機驗證打包結果的情境。
+執行 `build.bat` 時會清理舊的 `build`、`dist` 與 spec 檔並嘗試產出執行檔；若套件安裝階段因網路中斷失敗，可改用鏡像來源重試。
 
 ### 環境診斷
 
@@ -268,11 +262,11 @@ core.py            影像處理核心（純 Pillow，不依賴 UI）
 requirements.txt   相依套件
 run.bat            從原始碼啟動（首次自動建立環境）
 run_debug.bat      主控台模式啟動，用於查看錯誤
-build.bat          精簡版打包腳本
-build_exe.bat      正式打包單檔 exe
+build.bat          本機打包腳本
 diagnose.bat       環境自我診斷
 pack_source.bat    打包原始碼壓縮檔
 app.ico            應用程式圖示
+app_preview.png    介面預覽圖
 LICENSE            授權條款
 ```
 
@@ -285,6 +279,8 @@ MIT License，詳見 `LICENSE`。
 A monochrome minimalist icon builder. Two tabs: a prompt builder and an icon builder. The interface supports English and Traditional Chinese.
 
 The tool covers both ends of the same job: the prompt builder turns a description into text you can feed straight to an image generation model, and the icon builder takes the resulting sprite sheet, slices it, keys out the background, unifies the ink colour, and exports a compliant multi-resolution ICO or PNG.
+
+![IconForge UI Preview](app_preview.png)
 
 ### What it covers
 
@@ -339,9 +335,9 @@ Presets cover 1×1, 1×2, 2×2, 3×3 and 4×4, and you can set rows and columns 
 
 #### Descriptions and assembly
 
-- Each cell takes one short object name, for example "search" or "settings". Empty cells are skipped and produce no prompt.
-- Paste list reads the clipboard, one description per line, and fills the cells in order.
-- Assembly either merges everything into one prompt or emits one prompt per cell.
+* Each cell takes one short object name, for example "search" or "settings". Empty cells are skipped and produce no prompt.
+* Paste list reads the clipboard, one description per line, and fills the cells in order.
+* Assembly either merges everything into one prompt or emits one prompt per cell.
 
 The output area has two panes side by side: English on the left and the current language on the right. Both are produced at once, so you can feed different models separately. The shared fragment ends with negative constraints (no gradient, drop shadow, photo texture, text, watermark, bevel or noise) to keep models from adding unwanted decoration.
 
@@ -367,17 +363,17 @@ Four ways to load: choose files (multi-select), choose a folder, paste a clipboa
 
 The input guidance sits on the panel, because everything downstream assumes a single-colour glyph on a flat background:
 
-- Prefer a transparent PNG, or a single-colour glyph on pure black or pure white.
-- For AI output, use a pure black background with a pure white shape, no gradient and no shadow.
-- Multi-colour photos are flattened into a single-colour silhouette and lose their detail.
+* Prefer a transparent PNG, or a single-colour glyph on pure black or pure white.
+* For AI output, use a pure black background with a pure white shape, no gradient and no shadow.
+* Multi-colour photos are flattened into a single-colour silhouette and lose their detail.
 
 #### Grid slicing
 
 Two slicing modes can be combined:
 
-- Presets 1×1, 2×2, 3×3, 4×4 and 5×5, or manual rows and columns from 1 to 24 each.
-- Auto-detect grid: builds a mask from the difference against the background colour, then projects it onto rows and columns to find the real glyph bands and derive cell boundaries. Uneven sheets, for example 3×3 with irregular spacing, still slice correctly. When detection fails it falls back to even slicing and says so in the log.
-- Inset trims pixels inward on each cell edge, from 0 to 300, to remove leftover padding or strokes between cells.
+* Presets 1×1, 2×2, 3×3, 4×4 and 5×5, or manual rows and columns from 1 to 24 each.
+* Auto-detect grid: builds a mask from the difference against the background colour, then projects it onto rows and columns to find the real glyph bands and derive cell boundaries. Uneven sheets, for example 3×3 with irregular spacing, still slice correctly. When detection fails it falls back to even slicing and says so in the log.
+* Inset trims pixels inward on each cell edge, from 0 to 300, to remove leftover padding or strokes between cells.
 
 The panel shows how many icons the current settings will produce, so you can confirm the cell count before generating.
 
@@ -405,8 +401,8 @@ The palette is drawn in-app and offers 20 preset swatches, a hex input and a liv
 
 #### Output format and sizes
 
-- Multi-resolution ICO: one file holding several size frames. Sizes 256, 128, 96, 64, 48, 40, 32, 24, 20 and 16 are selectable, with 256, 128, 64, 48, 32, 24 and 16 enabled by default.
-- Single PNG: writes the largest of the selected sizes.
+* Multi-resolution ICO: one file holding several size frames. Sizes 256, 128, 96, 64, 48, 40, 32, 24, 20 and 16 are selectable, with 256, 128, 64, 48, 32, 24 and 16 enabled by default.
+* Single PNG: writes the largest of the selected sizes.
 
 For compatibility, the 256 frame is stored as compressed PNG and the smaller frames as 32bpp BMP, which balances file size against support across Windows versions.
 
@@ -441,42 +437,42 @@ Both the source and the output have previews, with transparency shown against a 
 
 The Generate button responds to state:
 
-- It stays disabled when there is no source, or when the parameters match the previous run exactly, preventing accidental duplicate writes.
-- While running, the bottom fills with progress and shows a percentage.
-- The label colour switches between light and dark according to the background luminance, staying readable when disabled or mid-progress.
+* It stays disabled when there is no source, or when the parameters match the previous run exactly, preventing accidental duplicate writes.
+* While running, the bottom fills with progress and shows a percentage.
+* The label colour switches between light and dark according to the background luminance, staying readable when disabled or mid-progress.
 
 When finished, Open Folder jumps straight to the output directory in File Explorer.
 
 ### Interface and preferences
 
-- The title bar is custom drawn and holds the language switch (English / Traditional Chinese), the light/dark toggle, minimise, maximise/restore and close.
-- Every combo box, slider, checkbox, button, palette and dialog is custom drawn for a consistent look, with no reliance on OS-native controls.
-- The window remembers its last position and size and restores them on next launch. If that spot is no longer on any screen, for example after unplugging an external monitor, it is ignored and the default is used.
-- The default window size is 1180×840 and it can shrink to 1040×660.
-- The mouse wheel does not change combo or numeric values by accident; a control must be focused first.
+* The title bar is custom drawn and holds the language switch (English / Traditional Chinese), the light/dark toggle, minimise, maximise/restore and close.
+* Every combo box, slider, checkbox, button, palette and dialog is custom drawn for a consistent look, with no reliance on OS-native controls.
+* The window remembers its last position and size and restores them on next launch. If that spot is no longer on any screen, for example after unplugging an external monitor, it is ignored and the default is used.
+* The default window size is 1180×840 and it can shrink to 1040×660.
+* The mouse wheel does not change combo or numeric values by accident; a control must be focused first.
 
 ### How images are processed
 
 These details decide how clean small sizes look. They are internal, and useful when diagnosing output.
 
-- Supersampled master: each sliced cell is background-keyed and recoloured, then placed centred on a 1024×1024 transparent master, and every size is derived from that master.
-- Stepped downsampling: going from 1024 to the target size halves the image repeatedly, so each step is a small ratio and the aliasing and ringing of one big jump never appear.
-- Edge softening: only the final step applies a sub-pixel Gaussian blur to the alpha channel, about 0.4px at large sizes and 0.25px at small ones, enough to flatten hard steps without making the glyph look soft.
-- Background estimation: samples evenly along the four borders, quantises to steps of 8 and takes the mode, so slightly uneven or noisy backgrounds still resolve reliably.
+* Supersampled master: each sliced cell is background-keyed and recoloured, then placed centred on a 1024×1024 transparent master, and every size is derived from that master.
+* Stepped downsampling: going from 1024 to the target size halves the image repeatedly, so each step is a small ratio and the aliasing and ringing of one big jump never appear.
+* Edge softening: only the final step applies a sub-pixel Gaussian blur to the alpha channel, about 0.4px at large sizes and 0.25px at small ones, enough to flatten hard steps without making the glyph look soft.
+* Background estimation: samples evenly along the four borders, quantises to steps of 8 and takes the mode, so slightly uneven or noisy backgrounds still resolve reliably.
 
 ### Requirements
 
-- Windows 10/11 (macOS and Linux work too, but you install Python and the Qt dependencies yourself)
-- Python 3.9 or newer
-- Dependencies: PySide6 6.5 or newer, Pillow 10.0 or newer
+* Windows 10/11 (macOS and Linux work too, but you install Python and the Qt dependencies yourself)
+* Python 3.9 or newer
+* Dependencies: PySide6 6.5 or newer, Pillow 10.0 or newer
 
 ### Install and run
 
 The program is not tied to an install location. Unzip it anywhere, for example the desktop, a D: drive folder or a USB stick.
 
-#### Option 1: prebuilt exe
+#### Option 1: prebuilt exe (Releases)
 
-1. Unzip the whole package into any folder.
+1. Download `IconForge.exe` from GitHub Releases when available (source release is primary while single-file exe compatibility is still being verified).
 2. Double-click `IconForge.exe`.
 3. No Python installation and no administrator rights required.
 
@@ -500,8 +496,8 @@ If it closes instantly without a visible reason, run `run_debug.bat` instead. It
 
 Settings are not written into the program folder. They live in the user configuration directory:
 
-- Windows: `%APPDATA%\IconForge\IconForge.ini`
-- macOS/Linux: `~/.config/IconForge/IconForge.ini`
+* Windows: `%APPDATA%\IconForge\IconForge.ini`
+* macOS/Linux: `~/.config/IconForge/IconForge.ini`
 
 Nothing is created on first launch. The file is written when you have actually changed parameters or the language and the program closes. It stores language, theme, output folder, tolerance, glyph ratio, background removal, icon colour, edge softening, inset, filename parts and prefix, index start, and the window geometry.
 
@@ -513,20 +509,9 @@ To reset completely, delete `IconForge.ini` and start the program again.
 
 ### Building the exe
 
-When you are ready to publish, double-click `build_exe.bat`. It runs the following steps.
+The repository provides `build.bat` for local build verification (single-file `IconForge.exe` compatibility with newer Qt runtime hooks is still being resolved; stable binaries will be attached to a later Release).
 
-1. Checks the Python environment and explains how to install it when missing
-2. Creates or reuses `.venv`
-3. Installs runtime dependencies, then PyInstaller and its hooks package
-4. Verifies the PyInstaller toolchain is self-consistent and repairs it if not
-5. Cleans the old `build`, `dist` and spec files
-6. Builds a single-file `dist\IconForge.exe` with `app.ico` embedded as the window icon
-
-When it finishes, the `dist` folder is what you publish. If dependency installation fails on a flaky network, the script prints the full command with a mirror so you can paste and retry.
-
-Step 4 exists because a stale PyInstaller combined with a newer `pyinstaller-hooks-contrib` fails at runtime with `ModuleNotFoundError: No module named '_pyi_rth_utils'`, because the runtime hook imports a helper package only newer PyInstaller ships. The check catches that pairing before the build and reinstalls both packages when it does not match.
-
-`build.bat` is the shorter version of the same flow, for verifying a local build.
+Running `build.bat` cleans old `build`, `dist` and spec artefacts and attempts a build; if dependency installation fails on a flaky network, retry with a mirror.
 
 ### Diagnostics
 
@@ -549,11 +534,11 @@ core.py            Image processing core (pure Pillow, no UI dependency)
 requirements.txt   Dependencies
 run.bat            Launch from source (creates .venv on first run)
 run_debug.bat      Launch in console mode to see errors
-build.bat          Short build script
-build_exe.bat      Full single-file exe build with toolchain check
+build.bat          Local build script
 diagnose.bat       Environment self-check
 pack_source.bat    Pack the source archive
 app.ico            Application icon
+app_preview.png    UI preview screenshot
 LICENSE            License text
 ```
 
